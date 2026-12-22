@@ -12,6 +12,7 @@ public class Shop {
         int age = enterNameSurname(scanner, shop);
         int[] quantities = getQuantities(scanner, products, age);
         divide(scanner, products, prices, quantities);
+        scanner.close();
     }
 
     public static int enterNameSurname(Scanner scanner, String shopName) {
@@ -62,17 +63,19 @@ public class Shop {
             System.out.println(products[i] + " x " + quantities[i] + " = " + amount + " zł");
             suma += amount;
         }
-        discount(suma);
+        suma = discount(suma);
         return suma;
     }
 
-    public static void discount(double suma) {
+    public static double discount(double suma) {
         if (suma > 100) {
             System.out.println("Amount before discount: " + suma);
             double sale = Calculator.multiply(suma, 0.1);
             double result = Calculator.subtract(suma, sale);
             System.out.println("Amount after discount(10%): " + result);
+            return result;
         }
+        return suma;
     }
 
     public static void divide(Scanner scanner, String[] products, double[] prices, int[] quantities) {
