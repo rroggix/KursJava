@@ -11,14 +11,22 @@ public class Shop {
         String shop = "NewShop";
         int age = enterNameSurname(scanner, shop);
         int[] quantities = getQuantities(scanner, products, age);
-        showBill(products, prices, quantities);
+        divide(scanner, products, prices, quantities);
     }
 
     public static int enterNameSurname(Scanner scanner, String shopName) {
         System.out.println("Enter name: ");
         String name = scanner.nextLine();
+        while (!name.matches("[a-zA-Z]+")) {
+            System.out.println("Please enter a valid name:");
+            name = scanner.nextLine();
+        }
         System.out.println("Enter age: ");
         int age = scanner.nextInt();
+        while (age <= 0) {
+            System.out.println("Age must be greater than 0");
+            age = scanner.nextInt();
+        }
         System.out.println("Hello " + name + " " + age + " in " + shopName);
         return age;
     }
@@ -47,7 +55,7 @@ public class Shop {
         return quantities;
     }
 
-    public static void showBill(String[] products, double[] prices, int[] quantities) {
+    public static double showBill(String[] products, double[] prices, int[] quantities) {
         double suma = 0;
         for (int i = 0; i < products.length; i++) {
             double amount = Calculator.multiply((prices[i]), quantities[i]);
@@ -55,6 +63,7 @@ public class Shop {
             suma += amount;
         }
         discount(suma);
+        return suma;
     }
 
     public static void discount(double suma) {
@@ -64,5 +73,18 @@ public class Shop {
             double result = Calculator.subtract(suma, sale);
             System.out.println("Amount after discount(10%): " + result);
         }
+    }
+
+    public static void divide(Scanner scanner, String[] products, double[] prices, int[] quantities) {
+        double suma = showBill(products, prices, quantities);
+        System.out.println("\nEnter number of people:");
+        int numberOfPeople = scanner.nextInt();
+
+        while (numberOfPeople <= 0) {
+            System.out.println("Number of people must be greater than 0. Try again:");
+            numberOfPeople = scanner.nextInt();
+        }
+
+        System.out.println("Amount per person: " + Calculator.divide(suma, numberOfPeople) + " zł");
     }
 }
