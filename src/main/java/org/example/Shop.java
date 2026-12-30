@@ -4,7 +4,6 @@ import java.util.Scanner;
 
 public class Shop {
     public static void main(String[] args) {
-
         Scanner scanner = new Scanner(System.in);
         String[] products = {"Bread", "Milk", "Beer", "Cheese"};
         double[] prices = {4.50, 3.20, 6.00, 12.90};
@@ -18,16 +17,20 @@ public class Shop {
     public static int enterNameSurname(Scanner scanner, String shopName) {
         System.out.println("Enter name: ");
         String name = scanner.nextLine();
+
         while (!name.matches("[a-zA-Z]+")) {
             System.out.println("Please enter a valid name:");
             name = scanner.nextLine();
         }
+
         System.out.println("Enter age: ");
         int age = scanner.nextInt();
+
         while (age <= 0) {
             System.out.println("Age must be greater than 0");
             age = scanner.nextInt();
         }
+
         System.out.println("Hello " + name + " " + age + " in " + shopName);
         return age;
     }
@@ -45,7 +48,6 @@ public class Shop {
 
             System.out.println("Enter number of products " + products[i] + ":");
             quantities[i] = scanner.nextInt();
-
 
             while (quantities[i] < 0) {
                 System.out.println("Quantity cannot be less than 0. Please enter again: ");
